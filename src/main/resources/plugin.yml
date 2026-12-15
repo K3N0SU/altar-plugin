@@ -1,0 +1,21 @@
+name: AltarPlugin
+version: '${version}'
+main: dev.k3nosu.altarplugin.AltarPlugin
+api-version: '1.21'
+authors: [ K3N0SU ]
+description: Create custom item altars with hologram recipes and cooldowns.
+softdepend: [ DecentHolograms ]
+
+commands:
+  altarplugin:
+    description: Create, place and manage altars.
+    usage: /altarplugin help
+    aliases: [ altar, altars, ap ]
+
+permissions:
+  altarplugin.admin:
+    description: Full access to every altar management command.
+    default: op
+  altarplugin.use:
+    description: Allows claiming items from a placed altar.
+    default: true

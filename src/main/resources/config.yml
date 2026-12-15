@@ -1,0 +1,123 @@
+altar:
+  default-cooldown-seconds: 1800
+  consume-ingredients: true
+  drop-if-inventory-full: true
+  include-offhand: false
+  claim-broadcast-radius: 0
+  effects:
+    claim-sound: "block.beacon.activate"
+    claim-sound-volume: 1.0
+    claim-sound-pitch: 1.2
+    deny-sound: "block.note_block.bass"
+    deny-sound-volume: 1.0
+    deny-sound-pitch: 0.6
+    claim-particles: true
+  interaction:
+    width: 1.0
+    height: 1.0
+  item-display:
+    y-offset: 1.0
+    scale: 0.7
+    billboard: FIXED
+    glow: false
+    glow-color: "#FFAA00"
+    block-light: -1
+    sky-light: -1
+    view-range: 1.0
+    spin:
+      enabled: true
+      degrees-per-second: 40.0
+
+hologram:
+  provider: AUTO
+  y-offset: 1.9
+  line-height: 0.3
+  update-interval-ticks: 20
+  pretty-item-names: true
+  text-display:
+    billboard: CENTER
+    see-through: false
+    text-shadow: true
+    scale: 1.0
+    view-range: 1.0
+    background: "#40000000"
+  lines:
+    on-cooldown: "<red><bold>ON COOLDOWN</bold>"
+    cooldown-timer: "<red><time>"
+    show-ready-line: true
+    ready: "<green><bold>READY</bold>"
+    show-title: true
+    title: "<color><bold><item></bold>"
+    default-title-color: "<gradient:#ffd700:#ff8c00>"
+    keep-item-name-colors: false
+    show-recipe-header: true
+    recipe-header: "<gray>Recipe"
+    ingredient: "<white><amount>x <yellow><item>"
+    show-spacer: false
+    spacer: " "
+
+creation:
+  timeout-seconds: 180
+  gui-title: "<dark_gray>Altar » <gray>Place your item"
+  name-pattern: "[A-Za-z0-9_-]{1,32}"
+  max-recipe-ingredients: 9
+
+placement:
+  target-block-range: 6
+  center-on-block: true
+  minimum-spacing: 1.0
+
+messages:
+  prefix: "<gray>[<gradient:#ffd700:#ff8c00>Altars</gradient><gray>] <reset>"
+  no-permission: "<red>You don't have permission to do that."
+  players-only: "<red>Only players can run that command."
+  unknown-subcommand: "<red>Unknown subcommand. Try <white>/altarplugin help<red>."
+  usage: "<red>Usage: <white><usage>"
+  player-not-found: "<red>No online player called <white><player><red>."
+  not-creating: "<red>You are not creating an altar right now."
+  reloaded: "<green>Configuration and altars reloaded."
+  already-creating: "<red>You are already creating an altar. Use <white>/altarplugin cancel<red> to stop."
+  creation-cancelled: "<yellow>Altar creation cancelled."
+  creation-timed-out: "<red>Altar creation timed out."
+  creation-no-item: "<red>Put an item in the middle slot first."
+  creation-item-captured: "<green>Item captured! <gray>Now type a <white>name<gray> for this altar in chat."
+  creation-item-returned: "<gray>Your item has been returned to you."
+  creation-name-invalid: "<red>Invalid name. Allowed: <white><pattern>"
+  creation-name-taken: "<red>An altar called <white><name><red> already exists."
+  creation-name-set: "<green>Name set to <white><name><green>."
+  creation-recipe-prompt: "<gray>Now type the recipe in chat, using this exact format:"
+  creation-recipe-format: "<yellow>MATERIAL xAMOUNT<gray>, separated by commas — e.g. <white>REDSTONE_BLOCK x10, DIAMOND_BLOCK x10"
+  creation-recipe-invalid: "<red><error>"
+  creation-recipe-format-reminder: "<red>It has to be this format: <white>REDSTONE_BLOCK x10, DIAMOND_BLOCK x10"
+  creation-color-prompt: "<gray>Last step — pick a <white>colour<gray> for this altar's title:"
+  creation-color-format: "<yellow>red<gray>, <yellow>#ff5555<gray>, <yellow>#ff5555:#aa0000<gray> for a gradient, or <yellow>rainbow<gray>. Type <white>skip<gray> for the default."
+  creation-color-invalid: "<red><white><input><red> is not a colour. Try <white>red<red>, <white>#ff5555<red> or <white>#ff5555:#aa0000<red>."
+  creation-cancel-hint: "<dark_gray>Type <white>cancel<dark_gray> at any point to abort."
+  creation-complete: "<green>Altar <white><name><green> saved! Place it with <white>/altarplugin placealtar <name><green>."
+  altar-not-found: "<red>No altar named <white><name><red>. See <white>/altarplugin list<red>."
+  altar-deleted: "<green>Deleted altar <white><name><green> and <white><count><green> placed copies."
+  altar-placed: "<green>Placed altar <white><name><green> at <white><x>, <y>, <z><green>."
+  altar-place-too-close: "<red>There is already an altar within <white><distance><red> blocks."
+  altar-moved: "<green>Moved altar <white><name><green> to <white><x>, <y>, <z><green>."
+  placed-removed: "<green>Removed the placed altar <white><name><green>."
+  placed-none-nearby: "<red>No placed altar found within <white><radius><red> blocks."
+  cooldown-reset: "<green>Reset the cooldown on <white><count><green> altar(s)."
+  list-header: "<gray>Saved altars (<white><count><gray>):"
+  list-entry: "<dark_gray>• <yellow><name> <dark_gray>— <gray><recipe>"
+  list-empty: "<gray>No altars saved yet. Create one with <white>/altarplugin createaltar<gray>."
+  info-header: "<gray>Altar <white><name><gray>:"
+  info-item: "<dark_gray>• <gray>Item: <white><item>"
+  info-cooldown: "<dark_gray>• <gray>Cooldown: <white><cooldown>"
+  info-placed: "<dark_gray>• <gray>Placed copies: <white><count>"
+  info-recipe: "<dark_gray>• <gray>Recipe: <white><recipe>"
+  cooldown-set: "<green>Cooldown for <white><name><green> is now <white><cooldown><green>."
+  title-color-set: "<green>Title colour for <white><name><green> is now <white><color><green> — <preview>"
+  title-color-cleared: "<green>Title colour for <white><name><green> reset to the default — <preview>"
+  title-color-invalid: "<red><white><input><red> is not a colour. Try <white>red<red>, <white>#ff5555<red>, <white>#ff5555:#aa0000<red> or <white>rainbow<red>."
+  info-title-color: "<dark_gray>• <gray>Title: <preview> <dark_gray>(<gray><color><dark_gray>)"
+  item-given: "<green>Gave the <white><name><green> item to <white><player><green>."
+  claim-success: "<green>You claimed <white><item><green> from the altar!"
+  claim-missing-items: "<red>You are missing: <white><missing>"
+  claim-on-cooldown: "<red>This altar is on cooldown for another <white><time><red>."
+  claim-inventory-full: "<red>Your inventory is full."
+  claim-broadcast: "<yellow><player> <gray>claimed <white><item><gray> from an altar."
